@@ -1,5 +1,4 @@
 import React from "react";
-import { ShoppingBag, Package, Store, Headphones } from "lucide-react";
 import { Pill } from "../ui/Pill";
 import { SectionTitle } from "../ui/SectionTitle";
 import { StatCard, StatColorTheme } from "../ui/StatCard";
@@ -7,25 +6,25 @@ import { StatCard, StatColorTheme } from "../ui/StatCard";
 // Platform stats data array - keeps formatting reusable and clean
 const STATS_GRID_DATA = [
   {
-    icon: <ShoppingBag size={24} />,
+    imageSrc: "/luxury1.png",
     value: "10,000+",
     label: "Happy Customers",
     colorTheme: "red" as StatColorTheme,
   },
   {
-    icon: <Package size={24} />,
+    imageSrc: "/luxury2.png",
     value: "500+",
     label: "Orders Daily",
     colorTheme: "purple" as StatColorTheme,
   },
   {
-    icon: <Store size={24} />,
+    imageSrc: "/luxury3.png",
     value: "100+",
     label: "Verified Vendors",
     colorTheme: "pink" as StatColorTheme,
   },
   {
-    icon: <Headphones size={24} />,
+    imageSrc: "/luxury4.png",
     value: "24/7",
     label: "Support Available",
     colorTheme: "amber" as StatColorTheme,
@@ -43,7 +42,7 @@ export const StatsSection: React.FC = () => {
         {STATS_GRID_DATA.map((stat, idx) => (
           <StatCard
             key={idx}
-            icon={stat.icon}
+            imageSrc={stat.imageSrc}
             value={stat.value}
             label={stat.label}
             colorTheme={stat.colorTheme}

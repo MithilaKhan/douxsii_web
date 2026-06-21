@@ -8,7 +8,7 @@ interface PillProps {
 export const Pill: React.FC<PillProps> = ({ children, className = "" }) => {
   return (
     <span
-      className={`inline-flex px-4 py-1.5 rounded-full border border-[#63000E]/40 bg-[#46000B]/25 text-[#ff4a68] text-[11px] font-bold uppercase tracking-widest mb-6 shadow-[0_0_15px_rgba(70,0,11,0.15)] animate-fade-in ${className}`}
+      className={`inline-flex px-5 py-1.5 rounded-full border border-[#FF5A5F]/20 bg-[#2A080E]/60 text-[#FF7A75] text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest mb-6 shadow-[0_4px_20px_rgba(42,8,14,0.3)] select-none animate-fade-in ${className}`}
     >
       {children}
     </span>

@@ -9,13 +9,13 @@ const STATS_DATA = [
 
 export const HeroStats: React.FC = () => {
   return (
-    <div className="flex flex-wrap items-center gap-12 sm:gap-16 mt-12 animate-fade-in">
+    <div className="grid grid-cols-3 gap-2 xs:gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-16 mt-12 animate-fade-in w-full">
       {STATS_DATA.map((stat, idx) => (
         <StatItem
           key={idx}
           value={stat.value}
           label={stat.label}
-          className="border-r last:border-r-0 border-white/10 pr-12 last:pr-0"
+          className="border-none sm:border-r sm:last:border-r-0 border-white/10 sm:pr-12 sm:last:pr-0 text-center sm:text-left"
         />
       ))}
     </div>

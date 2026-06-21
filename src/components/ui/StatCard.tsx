@@ -1,9 +1,10 @@
 import React from "react";
+import Image from "next/image";
 
 export type StatColorTheme = "red" | "purple" | "pink" | "amber";
 
 interface StatCardProps {
-  icon: React.ReactNode;
+  imageSrc: string;
   value: string;
   label: string;
   colorTheme?: StatColorTheme;
@@ -12,29 +13,29 @@ interface StatCardProps {
 
 const STAT_THEMES = {
   red: {
-    border: "border-t-red-500/80",
-    text: "text-red-400",
-    shadow: "hover:shadow-[0_10px_30px_-5px_rgba(239,83,80,0.15)]",
+    textColor: "text-[#EF5246]",
+    glowColor: "via-[#EF5246]",
+    shadow: "hover:shadow-[0_10px_30px_-5px_rgba(239,82,80,0.15)]",
   },
   purple: {
-    border: "border-t-purple-500/80",
-    text: "text-purple-400",
-    shadow: "hover:shadow-[0_10px_30px_-5px_rgba(171,71,188,0.15)]",
+    textColor: "text-[#A855F7]",
+    glowColor: "via-[#A855F7]",
+    shadow: "hover:shadow-[0_10px_30px_-5px_rgba(168,85,247,0.15)]",
   },
   pink: {
-    border: "border-t-pink-500/80",
-    text: "text-pink-400",
+    textColor: "text-[#EC4899]",
+    glowColor: "via-[#EC4899]",
     shadow: "hover:shadow-[0_10px_30px_-5px_rgba(236,72,153,0.15)]",
   },
   amber: {
-    border: "border-t-amber-500/80",
-    text: "text-amber-400",
-    shadow: "hover:shadow-[0_10px_30px_-5px_rgba(255,167,38,0.15)]",
+    textColor: "text-[#EAB308]",
+    glowColor: "via-[#EAB308]",
+    shadow: "hover:shadow-[0_10px_30px_-5px_rgba(234,179,8,0.15)]",
   },
 };
 
 export const StatCard: React.FC<StatCardProps> = ({
-  icon,
+  imageSrc,
   value,
   label,
   colorTheme = "red",
@@ -44,20 +45,31 @@ export const StatCard: React.FC<StatCardProps> = ({
 
   return (
     <div
-      className={`flex flex-col items-center text-center p-8 rounded-3xl bg-[#180906]/80 border border-white/5 ${theme.border} backdrop-blur-md transition-all duration-300 ${theme.shadow} hover:bg-[#180906]/90 w-full ${className}`}
+      className={`relative flex flex-col items-center text-center p-8 rounded-3xl bg-[#280b11] border border-[#EF52461F] backdrop-blur-md transition-all duration-300 ${theme.shadow} hover:bg-[#280b11]/90 w-full overflow-hidden ${className}`}
     >
-      {/* Icon container */}
-      <div className={`text-2xl ${theme.text} mb-4 flex items-center justify-center`}>
-        {icon}
+      {/* Figma styled 3px top border glow */}
+      <div
+        className={`absolute top-0 left-1/2 -translate-x-1/2 h-[3px] w-full max-w-[238px] bg-gradient-to-r from-transparent ${theme.glowColor} to-transparent`}
+      />
+
+      {/* 3D Emoji Asset Image */}
+      <div className="relative h-12 w-12 mb-4 flex items-center justify-center select-none">
+        <Image
+          src={imageSrc}
+          alt={label}
+          width={48}
+          height={48}
+          className="object-contain"
+        />
       </div>
 
-      {/* Large stat metric */}
-      <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      {/* Metric Value - matching border glow color */}
+      <h3 className={`text-3xl font-semibold tracking-tight ${theme.textColor}`}>
         {value}
       </h3>
 
-      {/* Label descriptor */}
-      <p className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase mt-2 font-sans">
+      {/* Label Descriptor */}
+      <p className="text-xs text-[#FFE9E899] font-light mt-2 font-sans tracking-wide">
         {label}
       </p>
     </div>
